@@ -1,0 +1,116 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Оценка за осень · Т-Поколение B</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f8;color:#172338;font:16px/1.45 system-ui,sans-serif;--font-size-base:16px;--muted-foreground:#586577}#b26{max-width:870px;margin:auto;padding:clamp(16px,4vw,40px);font-variant-numeric:tabular-nums}h2{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:0 0 4px}.text-small,footer{font-size:14px}.text-muted,footer{color:#586577}.viz-grid,.viz-controls{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.viz-grid{grid-template-columns:1.2fr 1fr 1fr}.card,details{padding:20px;border-radius:18px;background:white}.card:first-child{background:#173b37;color:white}.card:first-child .text-muted{color:#d4e9e1}.card:first-child .viz-stat-value{color:#c5f595}.viz-stat-value{font-size:clamp(22px,3vw,32px);font-weight:650;letter-spacing:-.035em;margin:6px 0;overflow-wrap:anywhere}.form-label{display:grid;gap:6px;font-weight:550;font-size:15px;min-width:0}input,select{font:inherit;color:inherit;background:white;border:1px solid #ced5dc;border-radius:10px;padding:10px;width:100%;min-width:0;font-size:16px}select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M3 6l6 6 6-6' fill='none' stroke='%23243943' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:36px}input[type=checkbox]{width:19px;height:19px;accent-color:#173b37}.form-check{display:flex;align-items:center;gap:8px}summary,select,.form-check{cursor:pointer}#b26 summary{font-weight:600}#b26 .line{padding-top:8px;border-top:1px solid #edf0f4}#b26 .line span{overflow-wrap:anywhere}#b26 .line input{padding:8px 4px;text-align:center}.text-destructive{color:#a92230}a{color:#165c52}footer{margin-top:6px} @media(max-width:690px){.viz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card:first-child{grid-column:1/-1}.card,details{padding:14px}.card:first-child .viz-stat-value{font-size:32px}.text-small{font-size:13px}}
+</style>
+<div id="b26" class="tabular-nums">
+<style>
+#b26{display:grid;gap:var(--font-size-base);min-width:0}#b26>*{min-width:0}#b26 summary{font-weight:500}#b26 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:var(--font-size-base);margin-top:var(--font-size-base)}#b26 .line{display:grid;grid-template-columns:2fr repeat(3,minmax(56px,1fr)) 1fr;gap:5px;align-items:center;margin-top:8px}#b26 .line>*{min-width:0}#b26 .line span:last-child{text-align:right}#b26 .changed{color:var(--muted-foreground)}@media(max-width:540px){#b26 .line{grid-template-columns:repeat(4,1fr)}#b26 .line>:first-child{grid-column:1/-1}}
+</style>
+<div><h2>Оценка за осень</h2><div class="text-small text-muted">Т-Поколение · Параллель B · Осень 2026</div><div id="stamp" class="text-small text-muted">Загрузка результатов…</div></div>
+<label class="form-label">Участник<select class="form-select" id="who" autocomplete="off"></select></label>
+<div id="note" class="text-muted text-small"></div>
+<div class="viz-grid" aria-live="polite">
+<div class="card viz-stat"><div class="text-muted">За семестр</div><div class="viz-stat-value" id="total"></div><div class="text-small" id="range"></div></div>
+<div class="card viz-stat"><div class="text-muted">Контесты · 50 %</div><div class="viz-stat-value" id="cont"></div><div class="text-small" id="passed"></div></div>
+<div class="card viz-stat"><div class="text-muted">Дистуры · 20 %</div><div class="viz-stat-value" id="tour"></div><div class="text-small" id="points"></div></div>
+</div>
+<div class="viz-controls"><label class="form-label">Экзамен · 30 %<input id="exam" type="number" min="0" max="10" step="any" class="form-control" value="0" required></label><label class="form-label">Другие бонусы<input id="bonus" class="form-control" type="number" step="any" min="0" value="0" required></label></div>
+<label class="form-label">Бонус за «Дебаг» · введите прибавку к итоговой оценке<input id="debugBonus" class="form-control" type="number" step="any" min="0" value="0" required><span class="text-small text-muted" id="debugInfo"></span></label>
+<div role="alert" class="text-destructive" id="err"></div>
+<details><summary class="cursor-interaction">Контесты · 13</summary>
+<div class="line text-small text-muted"><span>Тема / задач</span><span>В срок</span><span>Позже</span><span>Порог</span><span>Оценка</span></div>
+<div id="list"></div></details>
+<details><summary class="cursor-interaction">Баллы за дистуры</summary><div id="tours" class="fields"></div></details>
+<label class="form-check"><input type="checkbox" class="form-check-input" id="next"><span class="form-check-label">Добавить дистур 7 в прогноз</span></label>
+<div id="extra" hidden><div class="viz-controls"><label class="form-label">Баллы за дистур 7<input type="number" class="form-control" id="earned" min="0" required value="0"></label><label class="form-label">Максимум<input type="number" class="form-control" id="cap" min="1" required value="400"></label></div></div>
+<footer>Источники · <a href="https://algocourses.ru/courses/b2026/standings/b2026">Контесты</a> · <a href="https://algocourses.ru/courses/b2026/standings/b2026-tours">Дистуры</a> · <a href="https://algocourses.ru/courses/b2026">Отсечки</a></footer><script>
+(()=>{
+const root=document.getElementById('b26'), $=id=>root.querySelector('#'+id),[meta,people]=[[["Дерево отрезков", 13, 9], ["Применения DFS", 13, 8], ["Динамическое программирование 1", 16, 6], ["Дерево отрезков 2", 18, 10], ["Кратчайшие пути", 14, 6], ["Динамическое программирование 2", 12, 6], ["Геометрия 1", 13, 7], ["Геометрия 2", 13, 5], ["Дебаг", 10, 0], ["Строки 1", 13, 5], ["Математика 1", 17, 5], ["Корневые эвристики", 15, 4], ["СНМ и миностовы", 13, 4], ["Деревья", 13, ""]], []];
+const who=$('who'),fmt=x=>x.toLocaleString('ru-RU',{maximumFractionDigits:4}),set=(id,x)=>$(id).textContent=x;
+who.add(new Option("Выберите участника",-1));people.forEach(([name],i)=>who.add(new Option(name,i)));
+who.add(new Option('Ручной ввод',people.length));
+function field(id,label,max){return '<input class="form-control" type="number" min="0" max="'+max+'" id="'+id+'" aria-label="'+label+'" required>'}
+$('list').innerHTML=meta.map(([name,n,m],i)=>'<div class="line"><span>'+name+' / '+n+'</span>'+['В срок','Позже','Порог'].map((s,j)=>field('c'+i+'_'+j,name+' · '+s,n)).join('')+'<span id="s'+i+'"></span></div>').join('');
+const debugIndex=meta.findIndex(([name])=>name==='Дебаг');
+$('list').children[debugIndex].style.display='none';
+$('c13_2').required=false;$('c13_2').placeholder='?';
+$('tours').innerHTML=Array.from({length:6},(_,i)=>'<label class="form-label">Дистур '+(i+1)+' / 400'+field('t'+i,'Дистур '+(i+1),400)+'</label>').join('');
+const inputs=Array.from(root.querySelectorAll('input[type=number]'));
+function load(i){
+ who.value=i;
+ const [,c,t]=people[i]||[];
+ set('note',i===-1?'':!people[i]?'Ручной ввод':!c?'Нет строки в контестах · подставлены нули':!t?'Нет строки в дистурах · подставлены нули':'');
+ $('note').hidden=!$('note').textContent;
+ meta.forEach(([,n,m],k)=>[...(c?.[k]||[0,0]),m].forEach((x,j)=>$('c'+k+'_'+j).value=x));
+ set('debugInfo',i===-1||!c?'В среднее за контесты не входит.':'Решено задач по таблице — '+(c[debugIndex][0]+c[debugIndex][1])+' из '+meta[debugIndex][1]+'. Бонус добавляется вручную.');
+ for(let k=0;k<6;k++)$('t'+k).value=t?.[k]??0;
+ $('debugBonus').value=$('exam').value=$('bonus').value=$('earned').value=0;$('cap').value=400;$('next').checked=false;
+}
+function calc(){
+ if(who.value==='-1'){
+ for(const id of ['total','cont','tour','passed','range','points'])set(id,'—');
+ for(let i=0;i<meta.length;i++)set('s'+i,'—');
+ $('extra').hidden=$('err').hidden=true;
+ return;
+ }
+ const next=$('next').checked;$('extra').hidden=!next;
+ let lo=0,hi=0,error='',points=0,max=2400;
+ const pair=(a,b)=>a===b?fmt(a):fmt(a)+'–'+fmt(b);
+ meta.forEach(([name,n],i)=>{
+ if(i===debugIndex)return;const f=[0,1,2].map(j=>$('c'+i+'_'+j)),[a,b,m]=f.map(x=>x.valueAsNumber);
+ if(f.some(x=>!x.validity.valid)||a+b>n){error ||= name+' — нужны целые числа от 0 до '+n+', сумма решений не больше '+n;set('s'+i,'—');return}
+ const v=(10*a+5*b)/n,l=a+b>=(isNaN(m)?n:m)?v:0,h=isNaN(m)?v:l;
+ lo+=l;hi+=h;set('s'+i,pair(l,h))
+ });
+ for(let i=0;i<6;i++){const x=$('t'+i);if(!x.validity.valid)error||='Дистур '+(i+1)+' — от 0 до 400 целых баллов';points+=x.valueAsNumber}
+ if(next){max+=+$('cap').value;points+=+$('earned').value;if(!$('cap').validity.valid||!$('earned').validity.valid||+$('earned').value>+$('cap').value)error||='Проверьте баллы и максимум дистура 7'}
+ if(!$('debugBonus').validity.valid||!$('exam').validity.valid||!$('bonus').validity.valid)error||='Экзамен от 0 до 10, бонус от 0';
+ set('err',error);$('err').hidden=!error;
+ if(error){for(const id of ['total','cont','tour','passed','range','points'])set(id,'—');return}
+ lo/=(meta.length-1);hi/=(meta.length-1);
+ const d=10*points/max,base=0.2*d+Number($('debugBonus').value)+Number($('bonus').value),e=0.3*Number($('exam').value);
+ set('total',pair(lo/2+base+e,hi/2+base+e));set('range','При 10 за экзамен → '+pair(lo/2+base+3,hi/2+base+3));
+ set('cont',pair(lo,hi));set('passed',lo===hi?'Среднее за 13 контестов':'Неизвестен порог «Деревьев»');
+ set('tour',fmt(d));set('points',points+' из '+max+' баллов');
+}
+load(-1);calc();
+root.addEventListener('input',e=>{
+ if(e.target===who)load(+who.value);
+ else if(who.value==='-1'){who.value=people.length;set('note','Ручной ввод');$('note').hidden=false}
+ calc();
+});
+async function refresh(){
+ const base='https://algocourses.ru/api/standings/b2026/b2026';
+ const get=async url=>{const r=await fetch(url,{credentials:'omit',signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error();return r.json()};
+ try{
+ const [c,t,html]=await Promise.all([get(base),get(base+'-tours'),fetch('https://algocourses.ru/courses/b2026',{credentials:'omit',signal:AbortSignal.timeout(10000)}).then(r=>r.text()).catch(()=>'')]);
+ const cuts=new Map();
+ for(const b of new DOMParser().parseFromString(html,'text/html').querySelectorAll('.course-badge')){
+ const m=b.textContent.match(/Отсечка\s*[-–]\s*(\d+)/);if(m)cuts.set(b.querySelector('.lesson_topic')?.textContent.trim(),+m[1])}
+ if(c.contests.length!==14||t.contests.length<6||!c.standings.length||!t.standings.length)throw Error();
+ const ci=meta.map(([name,n])=>c.contests.findIndex(x=>x.name===name&&x.task_number===n)),ti=Array.from({length:6},(_,i)=>t.contests.findIndex(x=>x.name==='Дистур '+(i+1)&&x.task_number===4));
+ if([...ci,...ti].includes(-1))throw Error();
+ const map=new Map();
+ for(const u of c.standings)map.set(u.login,[u.name,ci.map(i=>{const x=u.per_contests[i];return [x.score,(x.tasks||[]).filter((a,j)=>a<=0&&x.upsolving[j]>0).length]}),null,u.place]);
+ for(const u of t.standings){let row=map.get(u.login)||[u.name,null,null,u.place];row[2]=ti.map(i=>u.per_contests[i].score);map.set(u.login,row)}
+ const rows=[...map.values()].sort((a,b)=>a[0].localeCompare(b[0],'ru'));
+ const names=rows.map(r=>r[0]);rows.forEach(r=>{if(names.indexOf(r[0])!==names.lastIndexOf(r[0]))r[0]+=' · №'+r[3]});
+ if(dirty){
+ who.replaceChildren(new Option("Выберите участника",-1));
+ people.splice(0,people.length,...rows);
+ people.forEach(([n],i)=>who.add(new Option(n,i)));
+ who.add(new Option('Ручной ввод',people.length));who.value=people.length;
+ set('stamp','Таблицы загружены · сохранён ручной ввод');return;
+ }
+ const name=people[+who.value]?.[0];
+ meta.forEach(m=>{if(cuts.has(m[0]))m[2]=cuts.get(m[0])});
+ people.splice(0,people.length,...rows);who.replaceChildren(new Option("Выберите участника",-1));people.forEach(([n],i)=>who.add(new Option(n,i)));who.add(new Option('Ручной ввод',people.length));
+ const idx=people.findIndex(r=>r[0]===name);load(idx);calc();
+ set('stamp','Результаты обновлены · '+new Date().toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})+' · 13 контестов и 6 дистуров'+(cuts.size?'':' · отсечки на 18.12.2026'));
+ }catch{set('stamp','Не удалось загрузить таблицы. Доступен ручной ввод.')}
+}
+let dirty=false;root.addEventListener('input',()=>dirty=true);refresh();
+})();
+</script>
+</div>
+</html>
