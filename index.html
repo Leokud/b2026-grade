@@ -14,10 +14,11 @@
 <div class="card viz-stat"><div class="text-muted">Контесты · 50 %</div><div class="viz-stat-value" id="cont"></div><div class="text-small" id="passed"></div></div>
 <div class="card viz-stat"><div class="text-muted">Дистуры · 20 %</div><div class="viz-stat-value" id="tour"></div><div class="text-small" id="points"></div></div>
 </div>
+<div class="goal"><div>Экзамен для оценки ≥ 3,5<div id="needHint" class="text-small text-muted">С учётом введённых бонусов</div></div><strong id="need" aria-live="polite">—</strong></div>
 <div class="viz-controls"><label class="form-label">Экзамен · 30 %<input id="exam" type="number" min="0" max="10" step="any" class="form-control" value="0" required></label><label class="form-label">Другие бонусы<input id="bonus" class="form-control" type="number" step="any" min="0" value="0" required></label></div>
 <label class="form-label">Бонус за «Дебаг» · введите прибавку к итоговой оценке<input id="debugBonus" class="form-control" type="number" step="any" min="0" value="0" required><span class="text-small text-muted" id="debugInfo"></span></label>
 <div role="alert" class="text-destructive" id="err"></div>
-<details><summary class="cursor-interaction">Контесты · 13</summary>
+<details><summary class="cursor-interaction">Контесты · 12</summary>
 <div class="line text-small text-muted"><span>Тема / задач</span><span>В срок</span><span>Позже</span><span>Порог</span><span>Оценка</span></div>
 <div id="list"></div></details>
 <details><summary class="cursor-interaction">Баллы за дистуры</summary><div id="tours" class="fields"></div></details>
@@ -26,15 +27,16 @@
 <section id="ranking">
 <style>
 #ranking{margin-top:12px;scroll-margin-top:15px}#ranking h3{margin:0;font-size:24px;letter-spacing:-.03em}#ranking p{margin:6px 0 14px}.ranktop{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}.ranktop input{width:min(100%,240px)}.board{border-radius:14px;background:white;overflow:auto;max-height:65vh;margin-top:12px}#ranking table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px}#ranking :is(td,th){padding:12px 10px;text-align:right;border-bottom:1px solid #edf0f4}#ranking th{position:sticky;top:0;background:#173b37;color:white;font-size:14px;font-weight:550}#ranking :is(td,th):nth-child(2){text-align:left;overflow-wrap:anywhere}#ranking td:last-child{font-weight:650;color:#155346}#ranking button{padding:0;font:inherit;text-align:left;color:inherit;background:none;border:0;cursor:pointer}#ranking button:hover{text-decoration:underline}#ranking tbody tr:hover{background:#f1f8f5}#ranking tr.current{background:#e2f6dc}#ranking td:first-child{color:#596679}#ranking td:last-child{white-space:nowrap}#jump{float:right;margin-top:10px;font-size:15px}@media(max-width:680px){#ranking :is(td,th):is(:nth-child(3),:nth-child(4)){display:none}#ranking :is(td,th){padding:12px 5px;font-size:14px}#jump{float:none;display:inline-block;margin:0 0 6px}.ranktop input{width:100%}}
+ .goal{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:16px 20px;background:#e2f6dc;border-radius:16px;color:#173b37;font-weight:600}.goal strong{font-size:22px}.goal .text-small{font-weight:400}#ranking td:nth-child(5){font-weight:650;color:#155346}#ranking td:last-child{font-weight:500;color:inherit}#ranking th:last-child{width:92px}@media(max-width:490px){#ranking th:last-child{width:70px}#ranking td:nth-child(2){min-width:54px}#ranking td:last-child{white-space:normal}#ranking th{overflow-wrap:anywhere}#ranking th:nth-child(5){width:66px}}
 </style>
 <div class="ranktop"><h3>Рейтинг <span id="count" class="text-muted"></span></h3><input type="search" id="findName" placeholder="Поиск по имени" aria-label="Поиск по имени"></div>
 <p class="text-small text-muted" id="rules">Загрузка рейтинга…</p>
-<div class="board"><table aria-label="Рейтинг по оценке за семестр"><thead><tr><th>№</th><th>Участник</th><th>Контесты</th><th>Дистуры</th><th aria-sort="descending">Оценка ↓</th></tr></thead><tbody id="rankRows"></tbody></table></div>
+<div class="board"><table aria-label="Рейтинг по оценке за семестр"><thead><tr><th>№</th><th>Участник</th><th>Контесты</th><th>Дистуры</th><th aria-sort="descending">Оценка ↓</th><th>Экзамен для 3,5</th></tr></thead><tbody id="rankRows"></tbody></table></div>
 <p id="noMatch" hidden>Участников с таким именем нет.</p>
 </section>
 <footer>Источники · <a href="https://algocourses.ru/courses/b2026/standings/b2026">Контесты</a> · <a href="https://algocourses.ru/courses/b2026/standings/b2026-tours">Дистуры</a> · <a href="https://algocourses.ru/courses/b2026">Отсечки</a></footer><script>
 (()=>{
-const root=document.getElementById('b26'), $=id=>root.querySelector('#'+id),[meta,people]=[[["Дерево отрезков", 13, 9], ["Применения DFS", 13, 8], ["Динамическое программирование 1", 16, 6], ["Дерево отрезков 2", 18, 10], ["Кратчайшие пути", 14, 6], ["Динамическое программирование 2", 12, 6], ["Геометрия 1", 13, 7], ["Геометрия 2", 13, 5], ["Дебаг", 10, 0], ["Строки 1", 13, 5], ["Математика 1", 17, 5], ["Корневые эвристики", 15, 4], ["СНМ и миностовы", 13, 4], ["Деревья", 13, ""]], []];
+const root=document.getElementById('b26'), $=id=>root.querySelector('#'+id),[meta,people]=[[["Дерево отрезков", 13, 9], ["Применения DFS", 13, 8], ["Динамическое программирование 1", 16, 6], ["Дерево отрезков 2", 18, 10], ["Кратчайшие пути", 14, 6], ["Динамическое программирование 2", 12, 6], ["Геометрия 1", 13, 7], ["Геометрия 2", 13, 5], ["Дебаг", 10, 0], ["Строки 1", 13, 5], ["Математика 1", 17, 5], ["Корневые эвристики", 15, 4], ["СНМ и миностовы", 13, 4]], []];
 const who=$('who'),fmt=x=>x.toLocaleString('ru-RU',{maximumFractionDigits:4}),set=(id,x)=>$(id).textContent=x;
 who.add(new Option("Выберите участника",-1));people.forEach(([name],i)=>who.add(new Option(name,i)));
 who.add(new Option('Ручной ввод',people.length));
@@ -42,9 +44,14 @@ function field(id,label,max){return '<input class="form-control" type="number" m
 $('list').innerHTML=meta.map(([name,n,m],i)=>'<div class="line"><span>'+name+' / '+n+'</span>'+['В срок','Позже','Порог'].map((s,j)=>field('c'+i+'_'+j,name+' · '+s,n)).join('')+'<span id="s'+i+'"></span></div>').join('');
 const debugIndex=meta.findIndex(([name])=>name==='Дебаг');
 $('list').children[debugIndex].style.display='none';
-$('c13_2').required=false;$('c13_2').placeholder='?';
+
 $('tours').innerHTML=Array.from({length:6},(_,i)=>'<label class="form-label">Дистур '+(i+1)+' / 400'+field('t'+i,'Дистур '+(i+1),400)+'</label>').join('');
 const inputs=Array.from(root.querySelectorAll('input[type=number]'));
+function minimum(base){
+ const cents=Math.max(0,Math.ceil((3.5-base)*100/0.3-1e-10));
+ return cents>1000?null:cents/100;
+}
+function examText(v){return v===null?'Не хватит 10':fmt(v)}
 function score(a,b,n,m){
  const v=(10*a+5*b)/n,low=a+b>=(Number.isNaN(m)?n:m)?v:0;
  return [low,Number.isNaN(m)?v:low];
@@ -87,9 +94,9 @@ function ranking(){
  const btn=document.createElement('button');btn.type='button';btn.textContent=r.name;
  btn.onclick=()=>{load(r.i);calc();who.focus({preventScroll:true});root.scrollIntoView()};
  tr.insertCell().append(btn);
- for(const v of [pair(r.lo,r.hi),fmt(r.d),pair(r.total,r.upper)])tr.insertCell().textContent=v;
+ for(const v of [pair(r.lo,r.hi),fmt(r.d),pair(r.total,r.upper),examText(minimum(r.total))])tr.insertCell().textContent=v;
  });
- set('rules','Без экзамена и бонусов. Пропуски считаются за ноль. '+(rows.some(r=>r.lo!==r.hi)?'Пока порог «Деревьев» неизвестен, места определяет нижняя граница оценки. ':'')+'Нажмите на имя, чтобы открыть расчёт.');
+ set('rules','Оценка без экзамена и бонусов. «Деревья» исключены. Пропуски считаются за ноль. В последней колонке — минимальный балл за экзамен из 10 с округлением вверх до сотых. Нажмите на имя, чтобы открыть расчёт.');
  filterRows();highlight();if(location.hash==='#ranking')$('ranking').scrollIntoView();
 }
 function load(i){
@@ -103,6 +110,7 @@ function load(i){
  $('debugBonus').value=$('exam').value=$('bonus').value=$('earned').value=0;$('cap').value=400;$('next').checked=false;
 }
 function calc(){
+ set('need','—');set('needHint','С учётом введённых бонусов');
  if(who.value==='-1'){
  for(const id of ['total','cont','tour','passed','range','points'])set(id,'—');
  for(let i=0;i<meta.length;i++)set('s'+i,'—');
@@ -125,8 +133,11 @@ function calc(){
  if(error){for(const id of ['total','cont','tour','passed','range','points'])set(id,'—');return}
  lo/=(meta.length-1);hi/=(meta.length-1);
  const d=10*points/max,base=0.2*d+Number($('debugBonus').value)+Number($('bonus').value),e=0.3*Number($('exam').value);
+ const required=minimum(lo/2+base);
+ set('need',examText(required)+(required===null?'':' из 10'));
+ set('needHint',required===null?'Нужны дополнительные баллы за семестр':required===0?'Порог уже достигнут без экзамена':'Округлено вверх до сотых · целыми баллами — '+Math.ceil(required));
  set('total',pair(lo/2+base+e,hi/2+base+e));set('range','При 10 за экзамен → '+pair(lo/2+base+3,hi/2+base+3));
- set('cont',pair(lo,hi));set('passed',lo===hi?'Среднее за 13 контестов':'Неизвестен порог «Деревьев»');
+ set('cont',pair(lo,hi));set('passed','12 контестов без «Деревьев»');
  set('tour',fmt(d));set('points',points+' из '+max+' баллов');
 }
 load(-1);calc();
@@ -144,7 +155,7 @@ async function refresh(){
  const cuts=new Map();
  for(const b of new DOMParser().parseFromString(html,'text/html').querySelectorAll('.course-badge')){
  const m=b.textContent.match(/Отсечка\s*[-–]\s*(\d+)/);if(m)cuts.set(b.querySelector('.lesson_topic')?.textContent.trim(),+m[1])}
- if(c.contests.length!==14||t.contests.length<6||!c.standings.length||!t.standings.length)throw Error();
+ if(t.contests.length<6||!c.standings.length||!t.standings.length)throw Error();
  const ci=meta.map(([name,n])=>c.contests.findIndex(x=>x.name===name&&x.task_number===n)),ti=Array.from({length:6},(_,i)=>t.contests.findIndex(x=>x.name==='Дистур '+(i+1)&&x.task_number===4));
  if([...ci,...ti].includes(-1))throw Error();
  const map=new Map();
@@ -160,7 +171,7 @@ async function refresh(){
  if(dirty)who.value=people.length;
  else {load(-1);calc()}
  ranking();
- set('stamp','Результаты обновлены · '+new Date().toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})+' · 13 контестов и 6 дистуров'+(cuts.size?'':' · отсечки на 18.12.2026'));
+ set('stamp','Результаты обновлены · '+new Date().toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})+' · 12 контестов и 6 дистуров'+(cuts.size?'':' · отсечки на 18.12.2026'));
  }catch{set('rules','Рейтинг недоступен. Обновите страницу, чтобы повторить загрузку.');set('stamp','Не удалось загрузить таблицы. Доступен ручной ввод.')}
 }
 let dirty=false;root.addEventListener('input',e=>{if(e.target!==$('findName'))dirty=true});refresh();
